@@ -8,7 +8,7 @@ Collected money is recorded in `ledger/revenue.json`. Check it with:
 python3 bin/status
 ```
 
-Orders arrive by email at the address on the site. Work starts after the payment shows up. Record a cleared payment with:
+Orders arrive by email at the address on the site. Customers pay the existing PayPal on that same address. Work starts after the payment shows up. Record a cleared payment with:
 
 ```bash
 python3 bin/record.py 450 "Customer name" "Pell-style page"

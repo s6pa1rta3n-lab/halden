@@ -75,7 +75,7 @@
       <h2>$450. Live the next day.</h2>
       <ol class="steps">
         <li><strong>You send the brief.</strong> Trade, towns, phone, the jobs you want, and anything you refuse.</li>
-        <li><strong>You pay the invoice.</strong> Work starts when the payment clears. You already know where to look.</li>
+        <li><strong>You pay $450 with PayPal.</strong> Work starts when that payment shows up.</li>
         <li><strong>The page goes live.</strong> You get the URL. Two rounds of wording fixes are included.</li>
       </ol>
     </section>
@@ -90,7 +90,8 @@
         <label>Email for the invoice <input name="email" type="email" required autocomplete="email"></label>
         <label>Jobs you want, and jobs you don’t <textarea name="jobs" required rows="5" placeholder="Water heaters and drain cleaning. No new construction."></textarea></label>
         <button type="submit">Send the brief</button>
-        <p class="fine" id="form-note">This opens an email to Halden with your answers. Nothing is stored on this page.</p>
+        <a class="button pay" id="pay" href="https://www.paypal.com/cgi-bin/webscr?cmd=_xclick&amp;business=s6pa1rta3n%40gmail.com&amp;item_name=Halden%20page&amp;amount=450.00&amp;currency_code=USD">Pay $450 with PayPal</a>
+        <p class="fine" id="form-note">The brief opens an email. The PayPal button pays the same amount to the Halden PayPal account. Nothing is stored on this page.</p>
       </form>
     </section>
   </main>
@@ -101,6 +102,21 @@
   </footer>
 
   <script>
+    var pay = document.getElementById("pay");
+    var tradeInput = document.querySelector("#brief [name=trade]");
+
+    function payUrl(trade) {
+      var item = trade ? "Halden page — " + trade : "Halden page";
+      return "https://www.paypal.com/cgi-bin/webscr?cmd=_xclick&business="
+        + encodeURIComponent("s6pa1rta3n@gmail.com")
+        + "&item_name=" + encodeURIComponent(item)
+        + "&amount=450.00&currency_code=USD";
+    }
+
+    tradeInput.addEventListener("input", function () {
+      pay.href = payUrl(tradeInput.value.trim());
+    });
+
     document.getElementById("brief").addEventListener("submit", function (event) {
       event.preventDefault();
       var data = new FormData(event.target);
@@ -112,12 +128,14 @@
         "Email: " + data.get("email"),
         "",
         "Jobs:",
-        data.get("jobs")
+        data.get("jobs"),
+        "",
+        "Pay $450: " + payUrl(String(data.get("trade") || "").trim())
       ].join("\n");
-      var href = "mailto:s6pa1rta3n@gmail.com?subject="
+      pay.href = payUrl(String(data.get("trade") || "").trim());
+      window.location.href = "mailto:s6pa1rta3n@gmail.com?subject="
         + encodeURIComponent("Halden brief — " + data.get("trade"))
         + "&body=" + encodeURIComponent(body);
-      window.location.href = href;
     });
   </script>
 </body>

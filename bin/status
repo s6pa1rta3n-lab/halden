@@ -1,0 +1,18 @@
+#!/usr/bin/env python3
+"""Print what has actually been collected. This is the only number that matters."""
+
+import json
+from pathlib import Path
+
+root = Path(__file__).resolve().parents[1]
+data = json.loads((root / "ledger" / "revenue.json").read_text())
+cents = int(data["collected_cents"])
+dollars = cents / 100
+print(f"Halden collected: ${dollars:,.2f} {data['currency']}")
+print(f"Payments recorded: {len(data['entries'])}")
+if not data["entries"]:
+    print("No payment has cleared yet.")
+else:
+    for entry in data["entries"]:
+        amount = int(entry["amount_cents"]) / 100
+        print(f"  {entry['date']}  ${amount:,.2f}  {entry['from']}  {entry['note']}")

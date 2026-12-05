@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Halden — a live page for your trade, by tomorrow</title>
+  <meta name="description" content="Halden builds one page for plumbers, cleaners, glaziers, and other trades. $450. Live the next day. You send the facts. You get a page that gets calls.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,520;9..144,640&family=Outfit:wght@380;520&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="site.css">
+</head>
+<body>
+  <header class="bar">
+    <a class="mark" href="./">Halden</a>
+    <nav>
+      <a href="#samples">Samples</a>
+      <a href="#price">Price</a>
+      <a href="#order">Order</a>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero">
+      <p class="eyebrow">Pages for people who work with their hands</p>
+      <h1>A live page for your trade, by tomorrow.</h1>
+      <p class="lede">One page. Your services, your towns, your phone number, big enough to tap. $450, fixed. You send the facts tonight. The page is live the next day.</p>
+      <a class="button" href="#order">Book the page</a>
+    </section>
+
+    <section class="split" id="gets">
+      <div>
+        <h2>What shows up</h2>
+        <ul>
+          <li>A headline in your words, not a template slogan</li>
+          <li>The jobs you actually want, and the ones you don’t</li>
+          <li>Service towns, hours, and a tap-to-call number</li>
+          <li>A short note form that lands in your inbox</li>
+          <li>The page, on a URL you can put on the truck and on Google</li>
+        </ul>
+      </div>
+      <div>
+        <h2>What this is not</h2>
+        <ul>
+          <li>Not a five-page site, a logo, or a brand workshop</li>
+          <li>Not ads, SEO retainers, or a monthly platform fee</li>
+          <li>Not a quote that changes after you reply</li>
+        </ul>
+      </div>
+    </section>
+
+    <section id="samples">
+      <h2>Three samples</h2>
+      <p class="note">Fictional shops, built to show the page you get. None of these businesses are real.</p>
+      <div class="cards">
+        <a class="card" href="demos/pell-street-plumbing/">
+          <span class="trade">Plumbing</span>
+          <strong>Pell Street Plumbing</strong>
+          <span>Leaks, heaters, drains. Phone first.</span>
+        </a>
+        <a class="card" href="demos/cinder-glass/">
+          <span class="trade">Glass</span>
+          <strong>Cinder Glass</strong>
+          <span>Window replacement, written as a visit.</span>
+        </a>
+        <a class="card" href="demos/wool-and-water/">
+          <span class="trade">Cleaning</span>
+          <strong>Wool &amp; Water</strong>
+          <span>Recurring house cleans, neighborhoods named.</span>
+        </a>
+      </div>
+    </section>
+
+    <section id="price">
+      <h2>$450. Live the next day.</h2>
+      <ol class="steps">
+        <li><strong>You send the brief.</strong> Trade, towns, phone, the jobs you want, and anything you refuse.</li>
+        <li><strong>You pay the invoice.</strong> Work starts when the payment clears. You already know where to look.</li>
+        <li><strong>The page goes live.</strong> You get the URL. Two rounds of wording fixes are included.</li>
+      </ol>
+    </section>
+
+    <section id="order">
+      <h2>Send the brief</h2>
+      <form id="brief">
+        <label>Your name <input name="name" required autocomplete="name"></label>
+        <label>Trade <input name="trade" required placeholder="Roofing, plumbing, cleaning"></label>
+        <label>Towns you cover <input name="towns" required placeholder="Providence, Cranston, East Providence"></label>
+        <label>Phone on the page <input name="phone" required autocomplete="tel"></label>
+        <label>Email for the invoice <input name="email" type="email" required autocomplete="email"></label>
+        <label>Jobs you want, and jobs you don’t <textarea name="jobs" required rows="5" placeholder="Water heaters and drain cleaning. No new construction."></textarea></label>
+        <button type="submit">Send the brief</button>
+        <p class="fine" id="form-note">This opens an email to Halden with your answers. Nothing is stored on this page.</p>
+      </form>
+    </section>
+  </main>
+
+  <footer>
+    <span>Halden</span>
+    <span>One page. $450. Next day.</span>
+  </footer>
+
+  <script>
+    document.getElementById("brief").addEventListener("submit", function (event) {
+      event.preventDefault();
+      var data = new FormData(event.target);
+      var body = [
+        "Name: " + data.get("name"),
+        "Trade: " + data.get("trade"),
+        "Towns: " + data.get("towns"),
+        "Phone: " + data.get("phone"),
+        "Email: " + data.get("email"),
+        "",
+        "Jobs:",
+        data.get("jobs")
+      ].join("\n");
+      var href = "mailto:s6pa1rta3n@gmail.com?subject="
+        + encodeURIComponent("Halden brief — " + data.get("trade"))
+        + "&body=" + encodeURIComponent(body);
+      window.location.href = href;
+    });
+  </script>
+</body>
+</html>

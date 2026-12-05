@@ -1,0 +1,35 @@
+name: Page order
+description: Book a Halden page
+title: "Order: "
+labels: ["order"]
+body:
+  - type: input
+    id: trade
+    attributes:
+      label: Trade
+    validations:
+      required: true
+  - type: input
+    id: towns
+    attributes:
+      label: Towns you cover
+    validations:
+      required: true
+  - type: textarea
+    id: jobs
+    attributes:
+      label: Jobs you want, and jobs you don't
+    validations:
+      required: true
+  - type: input
+    id: phone
+    attributes:
+      label: Phone to print on the page
+    validations:
+      required: true
+  - type: input
+    id: email
+    attributes:
+      label: Email for the invoice
+    validations:
+      required: true
